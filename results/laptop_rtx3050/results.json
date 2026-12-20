@@ -1,0 +1,340 @@
+{
+ "machine": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "logical_cpus": 12
+ },
+ "toolchains": {
+  "python": "3.14.6",
+  "python_free_threaded": "3.15.3",
+  "rustc": null,
+  "go": null,
+  "gcc": null,
+  "mojo": null
+ },
+ "compile_seconds": [],
+ "speed": [
+  {
+   "bench": "collatz",
+   "lang": "python",
+   "n": 1000000,
+   "answer": "837799:524",
+   "seconds": 23.163848099997267,
+   "impl": "Python",
+   "runs": [
+    23.171578900000895,
+    23.02626079999027,
+    23.163848099997267
+   ],
+   "speedup_vs_python": 1.0,
+   "answers_agree": true
+  },
+  {
+   "bench": "wordfreq",
+   "lang": "python",
+   "variant": "counter",
+   "answer": "axi:139045:42298",
+   "seconds": 0.4304598000016995,
+   "impl": "Python (Counter, C-accelerated)",
+   "runs": [
+    0.4304598000016995,
+    0.46451810000871774,
+    0.42961039999499917
+   ],
+   "speedup_vs_python": 1.0,
+   "answers_agree": true
+  },
+  {
+   "bench": "wordfreq",
+   "lang": "python",
+   "variant": "loop",
+   "answer": "axi:139045:42298",
+   "seconds": 0.4975457999971695,
+   "impl": "Python (plain loop)",
+   "runs": [
+    0.545848500012653,
+    0.4975457999971695,
+    0.493522299992037
+   ],
+   "speedup_vs_python": 0.8651661816945261,
+   "answers_agree": true
+  },
+  {
+   "bench": "matmul",
+   "lang": "python",
+   "variant": "pure",
+   "n": 400,
+   "answer": "12960000.0000",
+   "seconds": 9.694341099995654,
+   "gflops": 0.013360082166176308,
+   "impl": "Python (pure loops)",
+   "runs": [
+    9.580779399999301,
+    9.694341099995654,
+    10.593841300011263
+   ],
+   "speedup_vs_python": 1.0,
+   "answers_agree": true
+  },
+  {
+   "bench": "matmul",
+   "lang": "python",
+   "variant": "numpy",
+   "n": 400,
+   "answer": "12960000.0000",
+   "seconds": 0.00591079999867361,
+   "gflops": 7.20509760720813,
+   "impl": "Python + NumPy (BLAS)",
+   "runs": [
+    0.017765199998393655,
+    0.00591079999867361,
+    0.00571969999873545
+   ],
+   "speedup_vs_python": 1640.1064326607352,
+   "answers_agree": true
+  }
+ ],
+ "memory": [
+  {
+   "bench": "memory",
+   "lang": "python",
+   "variant": "list",
+   "n": 10000000,
+   "mb": 382.6953125,
+   "bytes_per_item": 40.128512,
+   "answer": "10000000",
+   "impl": "Python list"
+  },
+  {
+   "bench": "memory",
+   "lang": "python",
+   "variant": "array",
+   "n": 10000000,
+   "mb": 76.765625,
+   "bytes_per_item": 8.0494592,
+   "answer": "10000000",
+   "impl": "Python array('q')"
+  },
+  {
+   "bench": "memory",
+   "lang": "python",
+   "variant": "numpy",
+   "n": 10000000,
+   "mb": 76.3125,
+   "bytes_per_item": 8.0019456,
+   "answer": "10000000",
+   "impl": "Python + NumPy"
+  }
+ ],
+ "startup": [
+  {
+   "impl": "Python",
+   "ms": 96.39360000437591,
+   "binary_bytes": null
+  }
+ ],
+ "safety": [
+  {
+   "demo": "Python: out_of_bounds",
+   "exit_code": 1,
+   "stdout": "before: is_admin = 0",
+   "stderr": "Traceback (most recent call last):\n  File \".\\bench\\safety\\python\\out_of_bounds.py\", line 12, in <module>\n    name[i] = byte  # i = 8 -> IndexError\n    ~~~~^^^\nIndexError: bytearray index out of range"
+  },
+  {
+   "demo": "Python: use_after_free",
+   "exit_code": 0,
+   "stdout": "references to the session object: 2\nold reference still sees: guest is_admin = False\n-> the object was never freed, because a reference still existed",
+   "stderr": ""
+  },
+  {
+   "demo": "Python: race_condition",
+   "exit_code": 0,
+   "stdout": "{\"bench\": \"race\", \"lang\": \"python\", \"gil\": true, \"counter\": 1600000, \"expected\": 1600000, \"lost_updates\": 0}",
+   "stderr": ""
+  },
+  {
+   "demo": "Python free-threaded: race_condition",
+   "exit_code": 0,
+   "stdout": "{\"bench\": \"race\", \"lang\": \"python\", \"gil\": false, \"counter\": 285442, \"expected\": 1600000, \"lost_updates\": 1314558}",
+   "stderr": ""
+  },
+  {
+   "demo": "Python free-threaded + PYTHON_GIL=1: race_condition",
+   "exit_code": 0,
+   "stdout": "{\"bench\": \"race\", \"lang\": \"python\", \"gil\": true, \"counter\": 1600000, \"expected\": 1600000, \"lost_updates\": 0}",
+   "stderr": ""
+  }
+ ],
+ "concurrency": [
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "seq",
+   "workers": 1,
+   "gil": true,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 8.318867599999066,
+   "impl": "Python 3.15t, GIL on seq",
+   "runs": [
+    8.318867599999066,
+    8.436368599999696,
+    7.95781469999929
+   ],
+   "group": "Python 3.15t, GIL on"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "threads",
+   "workers": 12,
+   "gil": true,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 8.11534639999445,
+   "impl": "Python 3.15t, GIL on threads",
+   "runs": [
+    8.218342300009681,
+    8.11534639999445,
+    8.10583349999797
+   ],
+   "group": "Python 3.15t, GIL on"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "processes",
+   "workers": 12,
+   "gil": true,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 2.9318945999984862,
+   "impl": "Python 3.15t, GIL on processes",
+   "runs": [
+    2.987804899996263,
+    2.9297186999901896,
+    2.9318945999984862
+   ],
+   "group": "Python 3.15t, GIL on"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "seq",
+   "workers": 1,
+   "gil": false,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 7.9920501000015065,
+   "impl": "Python 3.15t, GIL off seq",
+   "runs": [
+    7.980218600001535,
+    7.9920501000015065,
+    8.024609200001578
+   ],
+   "group": "Python 3.15t, GIL off"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "threads",
+   "workers": 12,
+   "gil": false,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 1.3949427000043215,
+   "impl": "Python 3.15t, GIL off threads",
+   "runs": [
+    1.4396109999943292,
+    1.3949427000043215,
+    1.3918263999948977
+   ],
+   "group": "Python 3.15t, GIL off"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "processes",
+   "workers": 12,
+   "gil": false,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 2.9462160000111908,
+   "impl": "Python 3.15t, GIL off processes",
+   "runs": [
+    2.9462160000111908,
+    2.983070799993584,
+    2.9374474000069313
+   ],
+   "group": "Python 3.15t, GIL off"
+  }
+ ],
+ "pyo3": [],
+ "tokenizer": [],
+ "gpu": [
+  {
+   "bench": "gpu_info",
+   "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+   "torch": "2.14.1+cu130"
+  },
+  {
+   "bench": "gpu_matmul",
+   "impl": "numpy CPU (BLAS)",
+   "n": 4096,
+   "seconds": 0.47535619999689516,
+   "tflops": 0.2891283493786295
+  },
+  {
+   "bench": "gpu_matmul",
+   "impl": "pytorch GPU fp32 (cuBLAS)",
+   "n": 4096,
+   "seconds": 0.045453819999966075,
+   "tflops": 3.0237052347218025
+  },
+  {
+   "bench": "gpu_matmul",
+   "impl": "pytorch GPU fp16 (cuBLAS)",
+   "n": 4096,
+   "seconds": 0.00865348500010441,
+   "tflops": 15.88249745279985
+  },
+  {
+   "bench": "gpu_launch",
+   "impl": "1 number per op",
+   "elements": 1,
+   "seconds_per_op": 2.5910750002367422e-05,
+   "ns_per_element": 25910.750002367422
+  },
+  {
+   "bench": "gpu_launch",
+   "impl": "16M numbers per op",
+   "elements": 16000000,
+   "seconds_per_op": 0.001038420499971835,
+   "ns_per_element": 0.06490128124823968
+  },
+  {
+   "bench": "gpu_fusion",
+   "impl": "eager PyTorch (5 kernels)",
+   "n": 16000000,
+   "seconds": 0.005718164000136312,
+   "gb_per_s": 22.38480743066283
+  },
+  {
+   "bench": "gpu_fusion",
+   "impl": "triton",
+   "skipped": "triton not installed"
+  }
+ ],
+ "errors": [
+  {
+   "step": "tokenizer",
+   "stderr": "Traceback (most recent call last):\n  File \".\\bench\\ai\\tokenizer_bench.py\", line 16, in <module>\n    import regex  # installed with tiktoken (needed for \\p{L} in the GPT-2 pattern)\n    ^^^^^^^^^^^^\n  File \"<home>\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\regex\\__init__.py\", line 1, in <module>\n    import regex._main\n  File \"<home>\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\regex\\_main.py\", line 430, in <module>\n    from regex import _regex_core\n  File \"<home>\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\regex\\_regex_core.py\", line 21, in <module>\n    from regex import _regex\nImportError: DLL load failed while importing _regex: An Application Control policy has blocked this file.\n"
+  }
+ ],
+ "notes": [
+  "Laptop: i5-12450HX (4 P-cores + 4 E-cores, 12 threads), Windows, RTX 3050 6GB.",
+  "Single-thread Python timings vary between runs (P-core vs E-core scheduling); compare only within one chart.",
+  "wordfreq here used a 1M-word corpus (bug fixed afterwards); the Colab run uses 5M words.",
+  "Concurrency: same python3.15t interpreter with PYTHON_GIL=1 vs PYTHON_GIL=0."
+ ]
+}

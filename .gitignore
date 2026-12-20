@@ -1,0 +1,9 @@
+build/
+target/
+__pycache__/
+*.pyc
+results/results.json
+results/summary.md
+results/charts/
+corpus*.txt
+*.whl

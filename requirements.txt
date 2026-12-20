@@ -1,0 +1,6 @@
+numpy
+psutil
+tiktoken
+maturin
+matplotlib
+# GPU test (optional): install PyTorch with CUDA from https://pytorch.org

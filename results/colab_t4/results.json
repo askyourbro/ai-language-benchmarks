@@ -1,0 +1,898 @@
+{
+ "machine": {
+  "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "logical_cpus": 2
+ },
+ "toolchains": {
+  "python": "3.15.3",
+  "python_free_threaded": "3.15.3",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "go": "go version go1.27.5 linux/amd64",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "mojo": "Mojo 1.2.0 (2016d0cd)"
+ },
+ "compile_seconds": [
+  {
+   "program": "collatz",
+   "lang": "rust",
+   "seconds": 0.17827662900000973,
+   "binary_bytes": 4528888
+  },
+  {
+   "program": "collatz",
+   "lang": "go",
+   "seconds": 17.695883611,
+   "binary_bytes": 2372833
+  },
+  {
+   "program": "collatz",
+   "lang": "c",
+   "seconds": 0.09829848000003949,
+   "binary_bytes": 16112
+  },
+  {
+   "program": "collatz",
+   "lang": "mojo",
+   "seconds": 5.238772710999967,
+   "binary_bytes": 59800
+  },
+  {
+   "program": "wordfreq",
+   "lang": "rust",
+   "seconds": 0.39809791900000846,
+   "binary_bytes": 4557152
+  },
+  {
+   "program": "wordfreq",
+   "lang": "go",
+   "seconds": 0.4144748159999949,
+   "binary_bytes": 2504269
+  },
+  {
+   "program": "wordfreq",
+   "lang": "mojo",
+   "seconds": 8.534124302999999,
+   "binary_bytes": 98000
+  },
+  {
+   "program": "matmul",
+   "lang": "rust",
+   "seconds": 0.16746357599998873,
+   "binary_bytes": 4530264
+  },
+  {
+   "program": "matmul",
+   "lang": "go",
+   "seconds": 0.22931116000000884,
+   "binary_bytes": 2373178
+  },
+  {
+   "program": "matmul",
+   "lang": "c",
+   "seconds": 0.12171691900005044,
+   "binary_bytes": 16200
+  },
+  {
+   "program": "matmul",
+   "lang": "mojo",
+   "seconds": 5.313380214999995,
+   "binary_bytes": 64888
+  },
+  {
+   "program": "mem",
+   "lang": "rust",
+   "seconds": 0.22832553000000644,
+   "binary_bytes": 4528576
+  },
+  {
+   "program": "mem",
+   "lang": "go",
+   "seconds": 0.2435852589999854,
+   "binary_bytes": 2542775
+  },
+  {
+   "program": "mem",
+   "lang": "c",
+   "seconds": 0.07375008200000366,
+   "binary_bytes": 16304
+  },
+  {
+   "program": "hello",
+   "lang": "rust",
+   "seconds": 0.0894793940000227,
+   "binary_bytes": 4492328
+  },
+  {
+   "program": "hello",
+   "lang": "go",
+   "seconds": 0.23971607499998981,
+   "binary_bytes": 2342281
+  },
+  {
+   "program": "hello",
+   "lang": "c",
+   "seconds": 0.046921904999976505,
+   "binary_bytes": 15960
+  },
+  {
+   "program": "hello",
+   "lang": "mojo",
+   "seconds": 5.100143288999959,
+   "binary_bytes": 17856
+  },
+  {
+   "program": "primes",
+   "lang": "rust",
+   "seconds": 0.5093567840000333,
+   "binary_bytes": 4598080
+  },
+  {
+   "program": "primes",
+   "lang": "go",
+   "seconds": 0.3835355110000478,
+   "binary_bytes": 2384583
+  }
+ ],
+ "speed": [
+  {
+   "bench": "collatz",
+   "lang": "python",
+   "n": 1000000,
+   "answer": "837799:524",
+   "seconds": 12.834961292000003,
+   "impl": "Python",
+   "runs": [
+    12.953299920999939,
+    12.834961292000003,
+    12.586774164999952
+   ],
+   "speedup_vs_python": 1,
+   "answers_agree": true
+  },
+  {
+   "bench": "collatz",
+   "lang": "rust",
+   "n": 1000000,
+   "answer": "837799:524",
+   "seconds": 0.181059,
+   "impl": "Rust",
+   "runs": [
+    0.181059,
+    0.181335,
+    0.179274
+   ],
+   "speedup_vs_python": 70.88828112383258,
+   "answers_agree": true
+  },
+  {
+   "bench": "collatz",
+   "lang": "go",
+   "n": 1000000,
+   "answer": "837799:524",
+   "seconds": 0.258901,
+   "impl": "Go",
+   "runs": [
+    0.310837,
+    0.249043,
+    0.258901
+   ],
+   "speedup_vs_python": 49.57478453926405,
+   "answers_agree": true
+  },
+  {
+   "bench": "collatz",
+   "lang": "c",
+   "n": 1000000,
+   "answer": "837799:524",
+   "seconds": 0.281889,
+   "impl": "C",
+   "runs": [
+    0.281889,
+    0.280912,
+    0.281973
+   ],
+   "speedup_vs_python": 45.531969292877704,
+   "answers_agree": true
+  },
+  {
+   "bench": "collatz",
+   "lang": "mojo",
+   "n": 1000000,
+   "answer": "837799:524",
+   "seconds": 0.49824167,
+   "impl": "Mojo",
+   "runs": [
+    0.500815465,
+    0.487758165,
+    0.49824167
+   ],
+   "speedup_vs_python": 25.760513551586325,
+   "answers_agree": true
+  },
+  {
+   "bench": "wordfreq",
+   "lang": "python",
+   "variant": "counter",
+   "answer": "axi:695279:49942",
+   "seconds": 1.1550970040000266,
+   "impl": "Python (Counter, C-accelerated)",
+   "runs": [
+    1.1482282599999962,
+    1.1550970040000266,
+    1.155450829000074
+   ],
+   "speedup_vs_python": 1,
+   "answers_agree": true
+  },
+  {
+   "bench": "wordfreq",
+   "lang": "python",
+   "variant": "loop",
+   "answer": "axi:695279:49942",
+   "seconds": 1.2945433490000369,
+   "impl": "Python (plain loop)",
+   "runs": [
+    1.2659255949999988,
+    1.2945433490000369,
+    1.602380892000042
+   ],
+   "speedup_vs_python": 0.8922814403181439,
+   "answers_agree": true
+  },
+  {
+   "bench": "wordfreq",
+   "lang": "rust",
+   "variant": "std",
+   "answer": "axi:695279:49942",
+   "seconds": 0.378494,
+   "impl": "Rust (default SipHash)",
+   "runs": [
+    0.377156,
+    0.378494,
+    0.388542
+   ],
+   "speedup_vs_python": 3.051823817550679,
+   "answers_agree": true
+  },
+  {
+   "bench": "wordfreq",
+   "lang": "rust",
+   "variant": "fx",
+   "answer": "axi:695279:49942",
+   "seconds": 0.284274,
+   "impl": "Rust (FxHash)",
+   "runs": [
+    0.280048,
+    0.284274,
+    0.303837
+   ],
+   "speedup_vs_python": 4.063322723851026,
+   "answers_agree": true
+  },
+  {
+   "bench": "wordfreq",
+   "lang": "go",
+   "variant": "std",
+   "answer": "axi:695279:49942",
+   "seconds": 0.481555,
+   "impl": "Go",
+   "runs": [
+    0.510357,
+    0.476906,
+    0.481555
+   ],
+   "speedup_vs_python": 2.3986813634995516,
+   "answers_agree": true
+  },
+  {
+   "bench": "wordfreq",
+   "lang": "mojo",
+   "variant": "std",
+   "answer": "axi:695279:49942",
+   "seconds": 0.885365941,
+   "impl": "Mojo",
+   "runs": [
+    0.856622778,
+    0.885365941,
+    0.909629664
+   ],
+   "speedup_vs_python": 1.3046548895876564,
+   "answers_agree": true
+  },
+  {
+   "bench": "matmul",
+   "lang": "python",
+   "variant": "pure",
+   "n": 400,
+   "answer": "12960000.0000",
+   "seconds": 4.756799796999985,
+   "gflops": 0.028832253899285634,
+   "impl": "Python (pure loops)",
+   "runs": [
+    4.4394725590000235,
+    5.651198607999959,
+    4.756799796999985
+   ],
+   "speedup_vs_python": 1,
+   "answers_agree": true
+  },
+  {
+   "bench": "matmul",
+   "lang": "python",
+   "variant": "numpy",
+   "n": 400,
+   "answer": "12960000.0000",
+   "seconds": 0.0033679130000336954,
+   "gflops": 38.00573233296685,
+   "impl": "Python + NumPy (BLAS)",
+   "runs": [
+    0.0033679130000336954,
+    0.0035325079999211084,
+    0.003238435999946887
+   ],
+   "speedup_vs_python": 1412.38796754916,
+   "answers_agree": true
+  },
+  {
+   "bench": "matmul",
+   "lang": "rust",
+   "variant": "naive",
+   "n": 400,
+   "answer": "12960000.0000",
+   "seconds": 0.097936,
+   "gflops": 1.0775,
+   "impl": "Rust (naive loops)",
+   "runs": [
+    0.118795,
+    0.097936,
+    0.093694
+   ],
+   "speedup_vs_python": 48.570492944371686,
+   "answers_agree": true
+  },
+  {
+   "bench": "matmul",
+   "lang": "go",
+   "variant": "naive",
+   "n": 400,
+   "answer": "12960000.0000",
+   "seconds": 0.132193,
+   "gflops": 0.9439,
+   "impl": "Go (naive loops)",
+   "runs": [
+    0.135607,
+    0.131961,
+    0.132193
+   ],
+   "speedup_vs_python": 35.98374949505636,
+   "answers_agree": true
+  },
+  {
+   "bench": "matmul",
+   "lang": "c",
+   "variant": "naive",
+   "n": 400,
+   "answer": "12960000.0000",
+   "seconds": 0.092512,
+   "gflops": 1.416,
+   "impl": "C (naive loops)",
+   "runs": [
+    0.090393,
+    0.092512,
+    0.097302
+   ],
+   "speedup_vs_python": 51.41819220209254,
+   "answers_agree": true
+  },
+  {
+   "bench": "matmul",
+   "lang": "mojo",
+   "variant": "naive",
+   "n": 400,
+   "answer": "12960000.0000",
+   "seconds": 0.307909758,
+   "gflops": 0.41328498648070544,
+   "impl": "Mojo (naive loops)",
+   "runs": [
+    0.309713646,
+    0.307909758,
+    0.300253357
+   ],
+   "speedup_vs_python": 15.448681548442467,
+   "answers_agree": true
+  }
+ ],
+ "memory": [
+  {
+   "bench": "memory",
+   "lang": "python",
+   "variant": "list",
+   "n": 10000000,
+   "mb": 382.0546875,
+   "bytes_per_item": 40.0613376,
+   "answer": "10000000",
+   "impl": "Python list"
+  },
+  {
+   "bench": "memory",
+   "lang": "python",
+   "variant": "array",
+   "n": 10000000,
+   "mb": 76.46875,
+   "bytes_per_item": 8.0183296,
+   "answer": "10000000",
+   "impl": "Python array('q')"
+  },
+  {
+   "bench": "memory",
+   "lang": "python",
+   "variant": "numpy",
+   "n": 10000000,
+   "mb": 76.296875,
+   "bytes_per_item": 8.0003072,
+   "answer": "10000000",
+   "impl": "Python + NumPy"
+  },
+  {
+   "bench": "memory",
+   "lang": "rust",
+   "variant": "vec",
+   "n": 10000000,
+   "mb": 76.3,
+   "bytes_per_item": 8.0,
+   "answer": "10000000",
+   "impl": "Rust Vec<i64>"
+  },
+  {
+   "bench": "memory",
+   "lang": "go",
+   "variant": "slice",
+   "n": 10000000,
+   "mb": 76.62,
+   "bytes_per_item": 8.03,
+   "answer": "10000000",
+   "impl": "Go []int64"
+  },
+  {
+   "bench": "memory",
+   "lang": "c",
+   "variant": "array",
+   "n": 10000000,
+   "mb": 76.3,
+   "bytes_per_item": 8.0,
+   "answer": "10000000",
+   "impl": "C array"
+  }
+ ],
+ "startup": [
+  {
+   "impl": "Python",
+   "ms": 23.0619814999784,
+   "binary_bytes": null
+  },
+  {
+   "impl": "Rust",
+   "ms": 1.0387084999763374,
+   "binary_bytes": 4492328
+  },
+  {
+   "impl": "Go",
+   "ms": 1.3569029999871418,
+   "binary_bytes": 2342281
+  },
+  {
+   "impl": "C",
+   "ms": 0.8346040000049015,
+   "binary_bytes": 15960
+  },
+  {
+   "impl": "Mojo",
+   "ms": 7.2820185000068705,
+   "binary_bytes": 17856
+  }
+ ],
+ "safety": [
+  {
+   "demo": "C: overflow (-O0)",
+   "compiled": true,
+   "exit_code": 0,
+   "stdout": "before: is_admin = 0\nafter:  is_admin = 1 -> ACCESS GRANTED (memory was silently corrupted)",
+   "stderr": ""
+  },
+  {
+   "demo": "C: use_after_free (-O0)",
+   "compiled": true,
+   "exit_code": 0,
+   "stdout": "session: user=guest is_admin=0\nsame memory reused: yes\nold pointer now says: user=hacker is_admin=1 -> ACCESS GRANTED",
+   "stderr": ""
+  },
+  {
+   "demo": "C: use_after_free + AddressSanitizer",
+   "compiled": true,
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "b/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #3 0x7fa45bf9b28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x5a9cf22db1a4 in _start (/content/bench_project/build/safety_uaf_asan_c+0x11a4) (BuildId: 88853a30e93e7bab3e20602b98aa5874995df12a)\n\npreviously allocated by thread T0 here:\n    #0 0x7fa45c2819c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 0x5a9cf22db27e in main /content/bench_project/bench/safety/c/use_after_free.c:21\n    #2 0x7fa45bf9b1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #3 0x7fa45bf9b28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x5a9cf22db1a4 in _start (/content/bench_project/build/safety_uaf_asan_c+0x11a4) (BuildId: 88853a30e93e7bab3e20602b98aa5874995df12a)\n\nSUMMARY: AddressSanitizer: heap-use-after-free /content/bench_project/bench/safety/c/use_after_free.c:35 in main\nShadow bytes around the buggy address:\n  0x502ffffffd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x502ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x502ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x502fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x503000000000: fa fa 00 00 00 fa fa fa fd fd[fd]fa fa fa 00 00\n  0x503000000080: 04 fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000000100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000000180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\n  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==3538==ABORTING"
+  },
+  {
+   "demo": "Rust: use_after_free",
+   "compiled": false,
+   "compiler_output": "error[E0505]: cannot move out of `session` because it is borrowed\n  --> /content/bench_project/bench/safety/rust/use_after_free.rs:16:10\n   |\n13 |     let session = Session { name: String::from(\"guest\"), is_admin: false };\n   |         ------- binding `session` declared here\n14 |     let r = &session; // keep a reference to the session\n   |             -------- borrow of `session` occurs here\n15 |\n16 |     drop(session); // free the session...\n   |          ^^^^^^^ move out of `session` occurs here\n17 |\n18 |     println!(\"user={} is_admin={}\", r.name, r.is_admin); // ...then use it: rejected at compile time\n   |                                     ------ borrow later used here\n   |\nnote: if `Session` implemented `Clone`, you could clone the value\n  --> /content/bench_project/bench/safety/rust/use_after_free.rs:7:1\n   |\n 7 | struct Session {\n   | ^^^^^^^^^^^^^^ consider implementing `Clone` for this type\n...\n14 |     let r = &session; // keep a reference to the session\n   |              ------- you could clone this value\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0505`."
+  },
+  {
+   "demo": "Rust: out_of_bounds",
+   "compiled": true,
+   "exit_code": 101,
+   "stdout": "before: is_admin = 0",
+   "stderr": "thread 'main' (3559) panicked at /content/bench_project/bench/safety/rust/out_of_bounds.rs:14:9:\nindex out of bounds: the len is 8 but the index is 8\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  },
+  {
+   "demo": "Rust: data_race",
+   "compiled": false,
+   "compiler_output": "error[E0499]: cannot borrow `counter` as mutable more than once at a time\n  --> /content/bench_project/bench/safety/rust/data_race.rs:13:21\n   |\n11 |       thread::scope(|s| {\n   |                      - has type `&'1 Scope<'1, '_>`\n12 |           for _ in 0..4 {\n13 |               s.spawn(|| {\n   |               -       ^^ `counter` was mutably borrowed here in the previous iteration of the loop\n   |  _____________|\n   | |\n14 | |                 for _ in 0..100_000 {\n15 | |                     counter += 1;\n   | |                     ------- borrows occur due to use of `counter` in closure\n16 | |                 }\n17 | |             });\n   | |______________- argument requires that `counter` is borrowed for `'1`\n   |\nnote: requirement that the value outlives `'1` introduced here\n  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/scoped.rs:203:34\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0499`."
+  },
+  {
+   "demo": "Rust: data_race_fixed",
+   "compiled": true,
+   "exit_code": 0,
+   "stdout": "counter = 400000 (expected 400000)",
+   "stderr": ""
+  },
+  {
+   "demo": "Rust: leak",
+   "compiled": true,
+   "exit_code": 0,
+   "stdout": "1) normal case: C goes out of scope\n  freed C\n2) a reference cycle: A -> B -> A\n  A has 2 owners, B has 2 owners\n  -> nothing was freed: A and B are leaked, in safe Rust\n3) leaking on purpose is even a standard-library function:\n  Box::leak -> 10 MB will never be freed",
+   "stderr": ""
+  },
+  {
+   "demo": "Rust: unwrap_panic",
+   "compiled": true,
+   "exit_code": 101,
+   "stdout": "graceful: rejected new file (300 features exceeds the limit of 200); keeping the last good config\nunwrap: loading the same file with .unwrap() ...",
+   "stderr": "thread 'main' (3620) panicked at /content/bench_project/bench/safety/rust/unwrap_panic.rs:30:44:\ncalled `Result::unwrap()` on an `Err` value: \"300 features exceeds the limit of 200\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  },
+  {
+   "demo": "Rust: deadlock",
+   "compiled": true,
+   "exit_code": 2,
+   "stdout": "3 seconds later: both threads are still stuck -> DEADLOCK (and it compiled cleanly)",
+   "stderr": ""
+  },
+  {
+   "demo": "Go: out_of_bounds",
+   "compiled": true,
+   "exit_code": 2,
+   "stdout": "before: is_admin = 0",
+   "stderr": "panic: runtime error: index out of range [8] with length 8\n\ngoroutine 1 [running]:\nmain.main()\n\t/content/bench_project/bench/safety/go/out_of_bounds.go:14 +0x145"
+  },
+  {
+   "demo": "Go: race",
+   "compiled": true,
+   "exit_code": 0,
+   "stdout": "counter = 290102 (expected 400000)",
+   "stderr": ""
+  },
+  {
+   "demo": "Go: race with -race detector",
+   "compiled": true,
+   "exit_code": 66,
+   "stdout": "counter = 345750 (expected 400000)",
+   "stderr": "==================\nWARNING: DATA RACE\nRead at 0x00c000018168 by goroutine 10:\n  main.main.func1()\n      /content/bench_project/bench/safety/go/race.go:19 +0x99\n\nPrevious write at 0x00c000018168 by goroutine 8:\n  main.main.func1()\n      /content/bench_project/bench/safety/go/race.go:19 +0xab\n\nGoroutine 10 (running) created at:\n  main.main()\n      /content/bench_project/bench/safety/go/race.go:16 +0x78\n\nGoroutine 8 (running) created at:\n  main.main()\n      /content/bench_project/bench/safety/go/race.go:16 +0x78\n==================\n==================\nWARNING: DATA RACE\nWrite at 0x00c000018168 by goroutine 10:\n  main.main.func1()\n      /content/bench_project/bench/safety/go/race.go:19 +0xab\n\nPrevious write at 0x00c000018168 by goroutine 8:\n  main.main.func1()\n      /content/bench_project/bench/safety/go/race.go:19 +0xab\n\nGoroutine 10 (running) created at:\n  main.main()\n      /content/bench_project/bench/safety/go/race.go:16 +0x78\n\nGoroutine 8 (running) created at:\n  main.main()\n      /content/bench_project/bench/safety/go/race.go:16 +0x78\n==================\nFound 2 data race(s)"
+  },
+  {
+   "demo": "Python: out_of_bounds",
+   "exit_code": 1,
+   "stdout": "before: is_admin = 0",
+   "stderr": "Traceback (most recent call last):\n  File \"/content/bench_project/bench/safety/python/out_of_bounds.py\", line 12, in <module>\n    name[i] = byte  # i = 8 -> IndexError\n    ~~~~^^^\nIndexError: bytearray index out of range"
+  },
+  {
+   "demo": "Python: use_after_free",
+   "exit_code": 0,
+   "stdout": "references to the session object: 2\nold reference still sees: guest is_admin = False\n-> the object was never freed, because a reference still existed",
+   "stderr": ""
+  },
+  {
+   "demo": "Python: race_condition",
+   "exit_code": 0,
+   "stdout": "{\"bench\": \"race\", \"lang\": \"python\", \"gil\": true, \"counter\": 1600000, \"expected\": 1600000, \"lost_updates\": 0}",
+   "stderr": ""
+  },
+  {
+   "demo": "Python free-threaded: race_condition",
+   "exit_code": 0,
+   "stdout": "{\"bench\": \"race\", \"lang\": \"python\", \"gil\": false, \"counter\": 211799, \"expected\": 1600000, \"lost_updates\": 1388201}",
+   "stderr": ""
+  },
+  {
+   "demo": "Python free-threaded + PYTHON_GIL=1: race_condition",
+   "exit_code": 0,
+   "stdout": "{\"bench\": \"race\", \"lang\": \"python\", \"gil\": true, \"counter\": 1600000, \"expected\": 1600000, \"lost_updates\": 0}",
+   "stderr": ""
+  }
+ ],
+ "concurrency": [
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "seq",
+   "workers": 1,
+   "gil": true,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 6.278823407000004,
+   "impl": "Python 3.15t, GIL on seq",
+   "runs": [
+    6.15196021600002,
+    7.902195450000022,
+    6.278823407000004
+   ],
+   "group": "Python 3.15t, GIL on"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "threads",
+   "workers": 2,
+   "gil": true,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 7.65114738699998,
+   "impl": "Python 3.15t, GIL on threads",
+   "runs": [
+    7.865571984999974,
+    7.65114738699998,
+    6.73168950500002
+   ],
+   "group": "Python 3.15t, GIL on"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "processes",
+   "workers": 2,
+   "gil": true,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 7.828263877999973,
+   "impl": "Python 3.15t, GIL on processes",
+   "runs": [
+    7.959702944000014,
+    6.15206822600004,
+    7.828263877999973
+   ],
+   "group": "Python 3.15t, GIL on"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "seq",
+   "workers": 1,
+   "gil": false,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 6.271093994000012,
+   "impl": "Python 3.15t, GIL off seq",
+   "runs": [
+    6.271093994000012,
+    7.850165361999984,
+    6.149268957000004
+   ],
+   "group": "Python 3.15t, GIL off"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "threads",
+   "workers": 2,
+   "gil": false,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 7.733889138999984,
+   "impl": "Python 3.15t, GIL off threads",
+   "runs": [
+    7.765805482000019,
+    6.004860345999987,
+    7.733889138999984
+   ],
+   "group": "Python 3.15t, GIL off"
+  },
+  {
+   "bench": "primes",
+   "lang": "python",
+   "mode": "processes",
+   "workers": 2,
+   "gil": false,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 6.588616916000035,
+   "impl": "Python 3.15t, GIL off processes",
+   "runs": [
+    6.588616916000035,
+    7.861885078,
+    6.156678180999961
+   ],
+   "group": "Python 3.15t, GIL off"
+  },
+  {
+   "bench": "primes",
+   "lang": "rust",
+   "mode": "seq",
+   "workers": 1,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 0.343854,
+   "impl": "Rust seq",
+   "runs": [
+    0.343854,
+    0.338377,
+    0.345953
+   ],
+   "group": "Rust"
+  },
+  {
+   "bench": "primes",
+   "lang": "rust",
+   "mode": "threads",
+   "workers": 2,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 0.297314,
+   "impl": "Rust threads",
+   "runs": [
+    0.297314,
+    0.289977,
+    0.304304
+   ],
+   "group": "Rust"
+  },
+  {
+   "bench": "primes",
+   "lang": "go",
+   "mode": "seq",
+   "workers": 1,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 0.876593,
+   "impl": "Go seq",
+   "runs": [
+    0.789157,
+    0.876593,
+    0.943356
+   ],
+   "group": "Go"
+  },
+  {
+   "bench": "primes",
+   "lang": "go",
+   "mode": "threads",
+   "workers": 2,
+   "n": 2000000,
+   "answer": "148933",
+   "seconds": 0.698077,
+   "impl": "Go threads",
+   "runs": [
+    0.836932,
+    0.698077,
+    0.575128
+   ],
+   "group": "Go"
+  }
+ ],
+ "pyo3": [
+  {
+   "bench": "pyo3_collatz",
+   "impl": "pure python",
+   "n": 1000000,
+   "answer": "837799:524",
+   "seconds": 12.90188617399997
+  },
+  {
+   "bench": "pyo3_collatz",
+   "impl": "python + rust (pyo3)",
+   "n": 1000000,
+   "answer": "837799:524",
+   "seconds": 0.1521611740000708
+  },
+  {
+   "bench": "pyo3_wordfreq",
+   "impl": "python Counter",
+   "answer": "axi:695279:49942",
+   "seconds": 1.12973979100002
+  },
+  {
+   "bench": "pyo3_wordfreq",
+   "impl": "python + rust (pyo3)",
+   "answer": "axi:695279:49942",
+   "seconds": 0.2772720179999624
+  }
+ ],
+ "tokenizer": [
+  {
+   "bench": "tokenizer",
+   "impl": "pure python BPE",
+   "mb": 0.722,
+   "tokens": 196243,
+   "identical_output": true,
+   "seconds": 0.2814770300000191,
+   "mb_per_s": 2.5663928531664184
+  },
+  {
+   "bench": "tokenizer",
+   "impl": "tiktoken (Rust core)",
+   "mb": 0.722,
+   "tokens": 196243,
+   "identical_output": true,
+   "seconds": 0.0666556579999451,
+   "mb_per_s": 10.837499168084928
+  }
+ ],
+ "gpu": [
+  {
+   "bench": "gpu_info",
+   "gpu": "Tesla T4",
+   "torch": "2.14.1+cu130"
+  },
+  {
+   "bench": "gpu_matmul",
+   "impl": "numpy CPU (BLAS)",
+   "n": 4096,
+   "seconds": 1.1455823780000856,
+   "tflops": 0.11997299898409378
+  },
+  {
+   "bench": "gpu_matmul",
+   "impl": "pytorch GPU fp32 (cuBLAS)",
+   "n": 4096,
+   "seconds": 0.031045225100001517,
+   "tflops": 4.42705611021623
+  },
+  {
+   "bench": "gpu_matmul",
+   "impl": "pytorch GPU fp16 (cuBLAS)",
+   "n": 4096,
+   "seconds": 0.005082781350000687,
+   "tflops": 27.040107375852674
+  },
+  {
+   "bench": "gpu_launch",
+   "impl": "1 number per op",
+   "elements": 1,
+   "seconds_per_op": 8.090202999994744e-06,
+   "ns_per_element": 8090.2029999947445
+  },
+  {
+   "bench": "gpu_launch",
+   "impl": "16M numbers per op",
+   "elements": 16000000,
+   "seconds_per_op": 0.000550876745000437,
+   "ns_per_element": 0.034429796562527315
+  },
+  {
+   "bench": "gpu_fusion",
+   "impl": "eager PyTorch (5 kernels)",
+   "n": 16000000,
+   "seconds": 0.0030242418999978328,
+   "gb_per_s": 42.3246566354668
+  },
+  {
+   "bench": "gpu_fusion",
+   "impl": "torch.compile (1 fused Triton kernel)",
+   "n": 16000000,
+   "seconds": 0.0005123627199986913,
+   "gb_per_s": 249.82301600773556
+  },
+  {
+   "bench": "gpu_fusion",
+   "impl": "hand-written Triton kernel (Python syntax)",
+   "n": 16000000,
+   "seconds": 0.0005373343199994451,
+   "gb_per_s": 238.21296209058855
+  }
+ ],
+ "errors": [],
+ "notes": [
+  "Colab free tier: Tesla T4 GPU, Intel Xeon 2.0 GHz with 2 logical CPUs (1 physical core), so the thread/GIL test shows no speedup here; use the laptop results for that.",
+  "Speed and pyo3 rows come from a second run on the same Colab machine (the first run's word-count input file was missing because of a notebook bug, now fixed)."
+ ]
+}
