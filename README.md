@@ -1,6 +1,6 @@
 # Which language for AI? Python vs Rust vs C vs Go vs Mojo
 
-The code behind my video **"Python vs Rust vs Rattle: Which Language Should You Learn for AI? (I Ran the Code)"**.
+The code behind my video **["Python vs Rust vs Rattle: Which Language Should You Learn for AI? (I Ran the Code)"](https://www.youtube.com/watch?v=dVR0OxKwxLA)**.
 
 The same programs written in Python, Rust, C, Go and Mojo, run on the same machine, with every
 language checked to give the **same answer** before its speed is compared.
@@ -110,6 +110,14 @@ Numbers will differ on your machine; the overall picture should not.
 
 TypeScript and Anthropic's [Rattle](https://github.com/anthropics/rattle) appear in the video but are not
 benchmarked here. Rattle is a research preview, too new for a fair speed test.
+
+## More from Ask Your Bro
+
+Tech, explained the way a friend would.
+
+- YouTube: [@askyourbro](https://www.youtube.com/@askyourbro)
+- Instagram: [ask.yourbro](https://www.instagram.com/ask.yourbro/)
+- Facebook: [askyourbro.tech](https://www.facebook.com/askyourbro.tech)
 
 ## License
 
